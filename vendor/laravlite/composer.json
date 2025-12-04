@@ -1,0 +1,14 @@
+{
+  "name": "laravlite/framework",
+  "version": "1.0.0",
+  "description": "Un microframework ligero con la misma estructura y sintaxis de Laravel",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "LaravLite\\": "src/"
+    }
+  },
+  "require": {
+    "php": "^8.1"
+  }
+}

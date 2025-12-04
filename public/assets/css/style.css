@@ -1,0 +1,514 @@
+[x-cloak] {
+    display: none !important;
+}
+
+:root {
+    --radius: 10px;
+    --blur: 18px;
+    --font: "Fira Code", "JetBrains Mono", monospace;
+
+    /* Valores por defecto (tema dark) */
+    --bg: #0d0d0d;
+    --panel: rgba(25, 25, 25, 0.7);
+    --border: rgba(255, 255, 255, 0.08);
+
+    --text: #e2e2e2;
+    --accent: #4ef0c8;
+    --caret: var(--accent);
+
+    --scrollbar: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    margin: 0;
+    padding: 0;
+}
+
+.terminal {
+    background: var(--panel);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    height: 78vh;
+    overflow-y: auto;
+
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    transition: 0.25s ease;
+}
+
+.terminal pre,
+.terminal-output {
+    white-space: pre-wrap;
+    font-family: var(--font);
+    color: var(--text);
+}
+
+.input-area {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+    caret-color: var(--caret);
+}
+
+.input-area:focus {
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.autocomplete-wrapper {
+    position: relative;
+}
+
+.ghost-text {
+    position: absolute;
+    top: -7px;
+    left: -6px;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    padding: 8px;
+}
+
+.suggestions {
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+.prompt {
+    white-space: pre;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.loginContainer {
+    border-radius: var(--radius);
+    padding: 5%;
+    margin: 15% 30%;
+    backdrop-filter: blur(var(--blur));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+/* CONTENEDOR LOGIN */
+.loginContainer.login-modern {
+    width: 480px;
+    padding: 40px;
+    margin: 10% auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent);
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+/* EFECTO FLOTANTE */
+@keyframes floatCard {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* HEADER */
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-header h2 {
+    color: var(--accent);
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.login-header .subtitle {
+    color: var(--text);
+    opacity: 0.7;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* GRUPO INPUT */
+.input-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+/* INPUT */
+.input-group input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    transition: 0.3s;
+    font-family: var(--font);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.input-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+/* BOTÓN */
+.login-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px var(--accent), 0 0 32px var(--accent);
+}
+
+/* ANIMACIÓN DEL TEXTO DEL BOTÓN */
+.login-btn span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.login-btn:hover span {
+    transform: scale(1.06);
+}
+
+.ventana {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
+    width: 150px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 1%;
+}
+
+/* Contenedor del scrollbar */
+::-webkit-scrollbar {
+    width: 12px; /* Ancho de la barra */
+}
+
+/* Parte del scrollbar que se desliza (thumb) */
+::-webkit-scrollbar-thumb {
+    background-color: #ff5733; /* Color de la parte que se mueve */
+    border-radius: 6px; /* Bordes redondeados */
+    border: 3px solid #f1f1f1; /* Espacio alrededor */
+}
+
+/* Parte de la barra de scroll (track) */
+::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Color del fondo del track */
+    border-radius: 6px;
+}
+
+/* =====================================================
+                    TEMA CYBERWAVE
+===================================================== */
+body.theme-cyberwave {
+    --bg: radial-gradient(circle at top, #1a0027 0%, #050008 70%, #020005 100%);
+    --panel: rgba(15, 0, 35, 0.55);
+    --border: rgba(255, 0, 255, 0.25);
+
+    --text: #f8d9ff;
+    --accent: #ff48f8;
+    --caret: #b55cff;
+
+    --scrollbar: rgba(255, 90, 255, 0.3);
+}
+
+body.theme-cyberwave .terminal {
+    animation: cyberwaveGlow 6s infinite alternate ease-in-out;
+}
+
+@keyframes cyberwaveGlow {
+    0% {
+        box-shadow: 0 0 18px rgba(255, 20, 255, 0.3),
+            inset 0 0 25px rgba(255, 0, 200, 0.06);
+    }
+    100% {
+        box-shadow: 0 0 28px rgba(100, 80, 255, 0.45),
+            inset 0 0 40px rgba(90, 0, 255, 0.12);
+    }
+}
+
+/* =====================================================loginContainer
+                    TEMA DARK
+===================================================== */
+body.theme-dark {
+    --bg: #0d0d0d;
+    --panel: rgba(20, 20, 20, 0.7);
+    --border: rgba(255, 255, 255, 0.08);
+
+    --text: #e2e2e2;
+    --accent: #4ef0c8;
+    --caret: #4ef0c8;
+
+    --scrollbar: rgba(255, 255, 255, 0.15);
+}
+
+body.theme-dark .terminal {
+    box-shadow: 0 0 14px rgba(0, 255, 200, 0.15),
+        inset 0 0 12px rgba(255, 255, 255, 0.04);
+}
+
+/* =====================================================
+                TEMA NEON GRID PRO (Futurista Real)
+===================================================== */
+
+body.theme-neongrid {
+    --bg: #05080f; /* negro-azulado profundo */
+    --panel: rgba(10, 15, 25, 0.75); /* glass oscuro */
+    --border: rgba(0, 180, 255, 0.22); /* cian neón suave */
+
+    --text: #d8f6ff; /* blanco azulado suave */
+    --accent: #27f3ff; /* cian saturado tipo “holograma” */
+    --caret: var(--accent);
+
+    --scrollbar: rgba(39, 243, 255, 0.25);
+}
+
+body.theme-neongrid .terminal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+
+    /* Difuminado futurista */
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+    /* Glow sutil tipo TRON */
+    box-shadow: 0 0 14px rgba(0, 180, 255, 0.2),
+        inset 0 0 22px rgba(0, 180, 255, 0.05);
+
+    transition: 0.35s ease;
+}
+
+body.theme-neongrid .terminal:hover {
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.25),
+        inset 0 0 30px rgba(0, 150, 255, 0.08);
+}
+
+/* Prompt estilo HUD */
+body.theme-neongrid .prompt {
+    color: #27f3ff;
+    text-shadow: 0 0 6px rgba(39, 243, 255, 0.6);
+    font-weight: 600;
+}
+
+/* Cursor estilo holograma */
+body.theme-neongrid .input-area {
+    caret-color: var(--accent);
+}
+
+body.theme-neongrid .input-area:focus {
+    text-shadow: 0 0 4px rgba(39, 243, 255, 0.45);
+    box-shadow: 0 0 8px rgba(39, 243, 255, 0.4);
+}
+
+/* Scrollbar futurista */
+body.theme-neongrid ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00e1ff, #007bff);
+    border-radius: 8px;
+    border: 2px solid #0a0f19;
+}
+
+body.theme-neongrid ::-webkit-scrollbar-track {
+    background: #0a0f19;
+}
+
+/* Ventanas de terminal (pestañas) mejoradas */
+body.theme-neongrid .ventana {
+    background: rgba(0, 20, 35, 0.6);
+    border: 1px solid rgba(0, 180, 255, 0.25);
+    border-radius: 12px;
+    transition: 0.2s ease;
+    color: #c9f1ff;
+}
+
+body.theme-neongrid .ventana:hover {
+    background: rgba(0, 35, 55, 0.8);
+    box-shadow: 0 0 10px rgba(0, 180, 255, 0.3);
+    cursor: pointer;
+}
+
+/* Glow para el terminal enfocado */
+body.theme-neongrid .ventana.active {
+    border-color: #27f3ff;
+    box-shadow: 0 0 12px rgba(39, 243, 255, 0.6);
+}
+
+/* =====================================================
+                    TEMA MATRIX REAL
+===================================================== */
+
+body.theme-matrix {
+    --bg: #000;
+    --panel: rgba(5, 15, 5, 0.75);
+    --border: rgba(0, 255, 100, 0.25);
+
+    --text: #c8fadc;
+    --accent: #00ff88;
+    --caret: #00ff88;
+
+    --scrollbar: rgba(0, 255, 100, 0.25);
+}
+
+body.theme-matrix .terminal {
+    backdrop-filter: blur(18px) brightness(1.1);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 16px rgba(0, 255, 100, 0.15),
+        inset 0 0 25px rgba(0, 255, 100, 0.05);
+}
+
+body.theme-matrix .prompt {
+    color: var(--accent);
+    text-shadow: 0 0 5px rgba(0, 255, 100, 0.7);
+}
+
+body.theme-matrix ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ff88, #008f44);
+    border-radius: 8px;
+}
+
+/* =====================================================
+                    TEMA TRON LEGACY OS
+===================================================== */
+
+body.theme-tron {
+    --bg: #020409;
+    --panel: rgba(10, 15, 25, 0.75);
+    --border: rgba(0, 230, 255, 0.25);
+
+    --text: #dffaff;
+    --accent: #00eaff;
+    --caret: #00dbff;
+
+    --scrollbar: rgba(0, 200, 255, 0.25);
+}
+
+body.theme-tron .terminal {
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.18),
+        inset 0 0 25px rgba(0, 200, 255, 0.07);
+    transition: 0.35s ease;
+}
+
+body.theme-tron .terminal:hover {
+    box-shadow: 0 0 28px rgba(0, 255, 255, 0.26),
+        inset 0 0 40px rgba(0, 200, 255, 0.12);
+}
+
+body.theme-tron .prompt {
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+}
+
+body.theme-tron ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00dbff, #0056ff);
+    border-radius: 7px;
+}
+
+/* =====================================================
+                TEMA GLASS OS ULTRAMODERNO
+===================================================== */
+
+body.theme-glass {
+    --bg: linear-gradient(135deg, #0a0f1f 0%, #0a0a12 100%);
+    --panel: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.16);
+
+    --text: #e9ecff;
+    --accent: #7ab4ff;
+    --caret: #7ab4ff;
+
+    --scrollbar: rgba(120, 180, 255, 0.25);
+}
+
+body.theme-glass .terminal {
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.08),
+        inset 0 0 15px rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    transition: 0.35s ease;
+}
+
+body.theme-glass .prompt {
+    color: var(--accent);
+    text-shadow: 0 0 4px rgba(120, 180, 255, 0.7);
+}
+
+body.theme-glass ::-webkit-scrollbar-thumb {
+    background: rgba(180, 200, 255, 0.35);
+    border-radius: 8px;
+}
+
+/* =====================================================
+              TEMA HACKER MINIMALISTA PRO
+===================================================== */
+
+body.theme-hacker {
+    --bg: #0b0c0e;
+    --panel: rgba(15, 17, 20, 0.85);
+    --border: rgba(150, 200, 255, 0.1);
+
+    --text: #c9d4de;
+    --accent: #82cfff;
+    --caret: #82cfff;
+
+    --scrollbar: rgba(100, 150, 200, 0.15);
+}
+
+body.theme-hacker .terminal {
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.65),
+        inset 0 0 16px rgba(255, 255, 255, 0.03);
+}
+
+body.theme-hacker .prompt {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+body.theme-hacker ::-webkit-scrollbar-thumb {
+    background: rgba(140, 180, 255, 0.25);
+}
